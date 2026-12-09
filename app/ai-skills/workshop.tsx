@@ -1,13 +1,10 @@
 import { buttonClass } from "@/lib/button";
 
-/** The live Claude Code workshop, sold on the React Graph Gallery. Update or remove after November 23. */
-const WORKSHOP = {
-  url: "https://www.react-graph-gallery.com/workshop/claude-code",
-  date: "Monday, November 23, 15:00 to 17:00 (Paris time)",
-  totalSeats: 30,
-  /** Set by hand: the live count is on the workshop page, from Stripe. */
-  seatsLeft: 6,
-};
+/**
+ * Yan's live workshops. Kept free of dates, seats and prices on purpose so
+ * the ad never goes stale: the workshops page holds the current calendar.
+ */
+const WORKSHOPS_URL = "https://www.yan-holtz.com/workshops";
 
 type Cluster = { cx: number; cy: number; r: number; color: string; label: string; kids: [number, number, number][] };
 
@@ -179,9 +176,8 @@ function BubbleStrip({ x, className }: { x: number; className: string }) {
   );
 }
 
-/** Ad for the workshop, in the style of its landing page: bubbles, seat count, date, and a link to book. */
+/** Ad for the live workshops, in the style of their landing page. Evergreen: links to the calendar. */
 export function WorkshopAd({ className = "" }: { className?: string }) {
-  const taken = WORKSHOP.totalSeats - WORKSHOP.seatsLeft;
   return (
     <div className={`mx-auto max-w-4xl ${className}`}>
       {/* A short rule, to give the page some breath before the ad. */}
@@ -192,44 +188,30 @@ export function WorkshopAd({ className = "" }: { className?: string }) {
       >
         <Bubbles />
         <p className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium">
-          🎟️ Only {WORKSHOP.seatsLeft} seats left
+          🎓 Live workshops
         </p>
         <h2
           id="workshop"
           className="mx-auto mt-5 max-w-md font-heading text-[28px] leading-tight font-bold tracking-[0.03em] sm:text-4xl"
         >
-          Workshop: Claude Code for Dataviz
+          Learn it live, with me
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-slate-600">
-          Skills shine in an AI agent. In a 2-hour live workshop, we install Claude Code together, step by step, and you
-          leave with an agent building your dataviz app.
+          Skills shine in an AI agent like Claude Code. In my hands-on workshops, you set it up on your own computer, with
+          me there to unblock you, and leave with a skill you use the next morning.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-slate-600">
-          <span>🗓️ {WORKSHOP.date}</span>
-          <span>💻 Online</span>
-          <span>🎁 Claude Code access included</span>
-        </div>
-
-        {/* One dot per seat: grey when taken, outlined in green when still open. */}
-        <div
-          role="img"
-          aria-label={`${WORKSHOP.seatsLeft} seats left out of ${WORKSHOP.totalSeats}`}
-          className="mx-auto mt-6 flex max-w-[16rem] flex-wrap justify-center gap-1"
-        >
-          {Array.from({ length: WORKSHOP.totalSeats }, (_, i) => (
-            <span
-              key={i}
-              className={`size-2.5 rounded-full ${i < taken ? "bg-slate-300" : "border-2 border-emerald-500 bg-white"}`}
-            />
-          ))}
+          <span>💻 Online, live</span>
+          <span>👥 Small groups</span>
+          <span>🧑‍💻 Hands-on</span>
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-600">
           <img src="/ai-skills/people/yan-holtz.webp" alt="" className="size-8 rounded-full" />
           Taught by Yan Holtz
         </div>
-        <a href={WORKSHOP.url} className={buttonClass("dark", "md", "mt-5")}>
-          Save my seat
+        <a href={WORKSHOPS_URL} className={buttonClass("dark", "md", "mt-5")}>
+          See the next dates
         </a>
       </section>
     </div>
