@@ -3,7 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/layouts";
 import { buttonClass } from "@/lib/button";
 import { getSkill, skillHref } from "@/lib/ai-skills";
+import { getSkillsRepoStars } from "@/lib/github-stars";
 import { CopyText } from "./copy-text";
+import { GithubPill } from "./github-pill";
 import { InstallOptions } from "./install-options";
 import { WorkshopAd } from "./workshop";
 
@@ -43,7 +45,7 @@ export type Course = { name: string; url: string; image: string; text: string };
  * A `coAuthor` is credited in the byline and the sidebar; a `course` gets a link under the byline and
  * a banner below the description.
  */
-export function SkillPage({
+export async function SkillPage({
   slug,
   pitch,
   imageAlt,
@@ -55,7 +57,7 @@ export function SkillPage({
   example,
 }: {
   slug: string;
-  pitch: string;
+  pitch: ReactNode;
   imageAlt: string;
   coAuthor?: CoAuthor;
   course?: Course;
@@ -65,6 +67,7 @@ export function SkillPage({
   example?: ReactNode;
 }) {
   const skill = getSkill(slug);
+  const stars = await getSkillsRepoStars();
   const invoke = `/${slug}`;
   return (
     <PageShell>
@@ -81,6 +84,9 @@ export function SkillPage({
               {skill.name}
             </h1>
             <p className="mt-4 max-w-md text-lg text-slate-600">{pitch}</p>
+            <div className="mt-5">
+              <GithubPill initialStars={stars} />
+            </div>
             <div className="mt-7">
               <InstallOptions skill={slug} task={task} compact />
             </div>

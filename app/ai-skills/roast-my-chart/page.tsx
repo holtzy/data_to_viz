@@ -29,11 +29,33 @@ function ChartChip() {
   );
 }
 
+/** The "What I see" and "Fix" lines of one flagged caveat, as the skill writes them. */
+function Finding({ see, fix }: { see: string; fix: string }) {
+  return (
+    <>
+      <span className="block">
+        <strong className="font-medium text-slate-700">What I see:</strong> {see}
+      </span>
+      <span className="block">
+        <strong className="font-medium text-slate-700">Fix:</strong> {fix}
+      </span>
+    </>
+  );
+}
+
 export default function Page() {
   return (
     <SkillPage
       slug="roast-my-chart"
-      pitch="Checks your chart against 61 common dataviz caveats and tells you what to fix."
+      pitch={
+        <>
+          Checks your chart against 61 dataviz caveat{" "}
+          <a href="/caveats.html" target="_blank" rel="noreferrer" className="link">
+            flashcards
+          </a>{" "}
+          and tells you what to fix.
+        </>
+      }
       imageAlt="The Data to Viz caveat flashcards laid out on a table"
       task="review the chart I attached"
       pairs={[{ slug: "inspiration", text: "Find a better chart form" }]}
@@ -67,19 +89,36 @@ export default function Page() {
               body: (
                 <>
                   <p className="text-slate-500 italic">A rainbow for six bars, on an axis that starts at 40. Bold.</p>
-                  <ComparisonItem title="🔴 Do not cut the y-axis">
-                    The y-axis starts at 40, so Coffee (52) looks three times taller than Tea (44). Start it at 0.
+                  <p>
+                    <strong className="font-semibold text-slate-900">What to fix</strong> · 61 cards checked, 3 flagged
+                  </p>
+                  <ComparisonItem
+                    title="🔴 Do not cut the y-axis"
+                    href="/flashcards/03-do-not-cut-y-axis.webp"
+                    readMore="/caveat/cut_y_axis.html"
+                  >
+                    <Finding see="Y-axis starts at 40: Coffee (52) looks 3× taller than Tea (44)." fix="Start the axis at 0." />
                   </ComparisonItem>
-                  <ComparisonItem title="🟠 Use color intentionally">
-                    Six colors for one variable. Use a single color, and highlight the bar you want to talk about.
+                  <ComparisonItem
+                    title="🟠 Use color intentionally"
+                    href="/flashcards/06-use-color-intentionally.webp"
+                    readMore="/caveat/color_com_nothing.html"
+                  >
+                    <Finding
+                      see="Six colors for one variable."
+                      fix="Use a single color, and highlight the bar you want to talk about."
+                    />
                   </ComparisonItem>
-                  <ComparisonItem title="🟡 Rank your barplot">
-                    The bars are in alphabetical order. Sort them from largest to smallest.
+                  <ComparisonItem
+                    title="🟡 Rank your barplot"
+                    href="/flashcards/01-rank-your-barplot.webp"
+                    readMore="/caveat/order_data.html"
+                  >
+                    <Finding see="Bars are in alphabetical order." fix="Sort them from largest to smallest." />
                   </ComparisonItem>
-                  <p className="text-sm text-slate-500">Checked 61 caveats: 3 flagged, 18 not applicable.</p>
                 </>
               ),
-              caption: "61 caveats checked · ranked · with a fix",
+              caption: "61 cards checked · ranked · with a fix",
             }}
           />
         </>

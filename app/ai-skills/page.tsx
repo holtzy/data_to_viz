@@ -7,6 +7,7 @@ import { TitleUnderline } from "@/components/title-underline";
 import { pageMetadata } from "@/lib/metadata";
 import { SKILLS, SKILL_CATEGORIES, skillHref, type Skill } from "@/lib/ai-skills";
 import { GithubPill } from "./github-pill";
+import { getSkillsRepoStars } from "@/lib/github-stars";
 import { HeroColumns } from "./hero-columns";
 import { InstallOptions } from "./install-options";
 
@@ -20,17 +21,6 @@ export const metadata = pageMetadata({
     "Free AI skills that help Claude, ChatGPT, Cursor and other assistants build better charts: D3.js, ggplot2 and Matplotlib code, a chart roast against 61 dataviz caveats, and inspiration from published charts.",
   image: "/ai-skills/roast-my-chart.webp",
 });
-
-/** Star count at build time, so the pill shows a number before the browser refreshes it. */
-async function getStars(): Promise<number | null> {
-  try {
-    const res = await fetch("https://api.github.com/repos/holtzy/dataviz-skills");
-    const repo = await res.json();
-    return typeof repo.stargazers_count === "number" ? repo.stargazers_count : null;
-  } catch {
-    return null;
-  }
-}
 
 function SkillCard({ skill }: { skill: Skill }) {
   return (
@@ -60,7 +50,7 @@ function SkillCard({ skill }: { skill: Skill }) {
 }
 
 export default async function Page() {
-  const stars = await getStars();
+  const stars = await getSkillsRepoStars();
 
   return (
     <PageShell>
