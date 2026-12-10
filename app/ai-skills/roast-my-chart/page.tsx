@@ -59,6 +59,13 @@ export default function Page() {
       imageAlt="The Data to Viz caveat flashcards laid out on a table"
       task="review the chart I attached"
       pairs={[{ slug: "inspiration", text: "Find a better chart form" }]}
+      demo={{
+        src: "/ai-skills/videos/roast-my-chart.mp4",
+        poster: "/ai-skills/videos/roast-my-chart-poster.webp",
+        width: 1280,
+        height: 832,
+        text: "Watch me roast a real chart in Claude, from the prompt to the list of fixes. 3 minutes, with sound.",
+      }}
       example={
         // DRAFT: example content to replace with a real roast.
         <>

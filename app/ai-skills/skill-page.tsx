@@ -37,13 +37,15 @@ export function DashList({ items }: { items: ReactNode[] }) {
 export type CoAuthor = { name: string; url: string; role: string; photo?: string };
 /** The course the skill is based on. `image`: a preview of the course page. */
 export type Course = { name: string; url: string; image: string; text: string };
+/** A screen recording of the skill at work. `poster`: the frame shown before it plays. */
+export type Demo = { src: string; poster: string; width: number; height: number; text: string };
 
 /**
  * The page of one skill: header (name, pitch, ways to install, byline, image), the description
  * (`children`) with a sidebar (skills it pairs with, how to invoke it), then an optional `example`
  * section at full width. `task` finishes the sentence of the example prompt ("…and use it to <task>.").
  * A `coAuthor` is credited in the byline and the sidebar; a `course` gets a link under the byline and
- * a banner below the description.
+ * a banner below the description. A `demo` video gets a "See it in action" section after the example.
  */
 export async function SkillPage({
   slug,
@@ -55,6 +57,7 @@ export async function SkillPage({
   pairs,
   children,
   example,
+  demo,
 }: {
   slug: string;
   pitch: ReactNode;
@@ -65,6 +68,7 @@ export async function SkillPage({
   pairs: { slug: string; text: string }[];
   children: ReactNode;
   example?: ReactNode;
+  demo?: Demo;
 }) {
   const skill = getSkill(slug);
   const stars = await getSkillsRepoStars();
@@ -217,6 +221,27 @@ export async function SkillPage({
         )}
 
         {example && <section className="mt-24">{example}</section>}
+
+        {demo && (
+          <section className="mt-24">
+            <div className="max-w-2xl">
+              <SkillHeading id="demo">See it in action</SkillHeading>
+              <p className="mt-4 text-slate-600">{demo.text}</p>
+            </div>
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-2">
+              <video
+                src={demo.src}
+                poster={demo.poster}
+                width={demo.width}
+                height={demo.height}
+                controls
+                playsInline
+                preload="metadata"
+                className="h-auto w-full rounded-xl bg-slate-100"
+              />
+            </div>
+          </section>
+        )}
 
         <WorkshopAd className="mt-24" />
       </div>
