@@ -5,6 +5,7 @@ import { buttonClass } from "@/lib/button";
 import { getSkill, skillHref } from "@/lib/ai-skills";
 import { getSkillsRepoStars } from "@/lib/github-stars";
 import { CopyText } from "./copy-text";
+import { DemoVideo } from "./demo-video";
 import { GithubPill } from "./github-pill";
 import { InstallOptions } from "./install-options";
 import { WorkshopAd } from "./workshop";
@@ -242,16 +243,7 @@ export async function SkillPage({
               <p className="mt-4 text-slate-600">{demo.text}</p>
             </div>
             <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-2">
-              <video
-                src={demo.src}
-                poster={demo.poster}
-                width={demo.width}
-                height={demo.height}
-                controls
-                playsInline
-                preload="metadata"
-                className="h-auto w-full rounded-xl bg-slate-100"
-              />
+              <DemoVideo demo={demo} />
             </div>
           </section>
         )}
