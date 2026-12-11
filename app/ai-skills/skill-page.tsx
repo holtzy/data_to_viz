@@ -11,8 +11,21 @@ import { WorkshopAd } from "./workshop";
 
 export function SkillHeading({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="mt-14 font-heading text-[26px] leading-9 font-bold tracking-[0.03em] first:mt-0">
+    <h2
+      id={id}
+      className="group mt-14 scroll-mt-8 font-heading text-[26px] leading-9 font-bold tracking-[0.03em] first:mt-0"
+    >
       {children}
+      {/* With an id, a "#" link to the section, to share it: /page.html#id. */}
+      {id && (
+        <a
+          href={`#${id}`}
+          aria-label="Link to this section"
+          className="ml-2 font-sans font-normal text-slate-300 no-underline transition-colors group-hover:text-slate-500 hover:text-slate-900"
+        >
+          #
+        </a>
+      )}
     </h2>
   );
 }
