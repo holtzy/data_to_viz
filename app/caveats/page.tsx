@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react";
 import { PageShell } from "@/components/layouts";
 import { buttonClass } from "@/lib/button";
 import { KitForm } from "@/components/newsletter";
@@ -306,7 +307,12 @@ export default function Page() {
             There are many ways to break a graph. Here is a list of the most common dataviz caveats and how to fix them,
             each illustrated as a little flashcard.
           </p>
-          <div className="pt-8">
+          <div className="flex flex-wrap justify-center gap-3 pt-8">
+            {/* The AI skill that checks a chart against every card. */}
+            <a href="/ai-skills/roast-my-chart.html" className={buttonClass("secondary", "md")}>
+              <Sparkles className="size-4" />
+              Check your chart with AI
+            </a>
             <DownloadFlashcards />
           </div>
         </header>
